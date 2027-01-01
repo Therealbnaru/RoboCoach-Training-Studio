@@ -1,0 +1,13 @@
+private/
+__pycache__/
+.venv/
+.env*
+*.log
+*.mp4
+*.avi
+*.webm
+*.pt
+*.sqlite3
+*.db
+*.pem
+*.key
