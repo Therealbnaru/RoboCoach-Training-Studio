@@ -120,6 +120,8 @@ def show(parent):
                 from tracking import scan
                 from pipeline import ROOT,ort
                 weights=ROOT/'runs/allpins-v3/weights/last.onnx'
+                if not weights.is_file():
+                    weights = Path(__file__).resolve().parent / "models/v3/last.onnx"
                 model=ort.InferenceSession(str(weights),providers=['CPUExecutionProvider'])
                 for row in scan(path,offset,stop,model=model,portrait=use_portrait,stable=True):events.put(row)
                 events.put('Cancelled' if stop.is_set() else '')

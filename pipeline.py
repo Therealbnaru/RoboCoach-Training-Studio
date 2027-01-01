@@ -45,6 +45,8 @@ def detect(model, frame):
 
 def process(path, count, progress, stop, candidate=None):
     weights=ROOT/"runs/allpins-v3/weights/last.onnx"
+    if not weights.is_file():
+        weights = Path(__file__).resolve().parent / "models/v3/last.onnx"
     def check():
         if stop.is_set(): raise InterruptedError("Processing cancelled")
     from dataset_view import digest, reservation
